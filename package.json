@@ -1,0 +1,30 @@
+{
+  "name": "sb04-ocoffee-frederikthyssen",
+  "version": "1.0.0",
+  "description": "[Le projet](./docs/demande-client/)",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "node --watch index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/O-clock-Figueres/SB04-oCoffee-FrederikThyssen.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/O-clock-Figueres/SB04-oCoffee-FrederikThyssen/issues"
+  },
+  "homepage": "https://github.com/O-clock-Figueres/SB04-oCoffee-FrederikThyssen#readme",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  }
+}
