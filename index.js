@@ -20,6 +20,10 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(mainRouter);
 
+app.use((req, res) => {
+  res.status(404).render('404');
+});
+
 
 
 app.listen(port, () => {

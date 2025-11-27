@@ -1,0 +1,17 @@
+
+
+<%- include('partials/head') %>
+
+
+  <%- include('partials/header') %>
+
+  <main class="container" role="main">
+    <h1>Erreur 404</h1>
+    <% if (locals.message) { %>
+      <p><%= message %></p>
+    <% } else { %>
+      <p>La page que vous cherchez n'existe pas...</p>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>
