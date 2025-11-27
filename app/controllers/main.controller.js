@@ -19,3 +19,7 @@ export async function homePage (req, res) {
 export async function aboutPage(req, res) {
   res.render('aboutUs');
 }
+
+export async function shopPage( req, res) {
+  res.render('shop');
+}
