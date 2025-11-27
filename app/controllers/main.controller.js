@@ -15,3 +15,7 @@ export async function homePage (req, res) {
 
     res.render('home', { lastcoffees });
 }
+
+export async function aboutPage(req, res) {
+  res.render('aboutUs');
+}
