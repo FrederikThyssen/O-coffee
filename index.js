@@ -4,7 +4,6 @@ import dotenv from "dotenv";
 import express from "express";
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { client } from './app/db/db-client.js'
 import { mainRouter } from "./app/routers/main.router.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -21,13 +20,6 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(mainRouter);
 
-
-
-
-// route de la home page
-app.get("/", (req, res) => {
-  res.render("home.ejs");
-});
 
 
 app.listen(port, () => {

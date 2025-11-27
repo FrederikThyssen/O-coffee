@@ -7,3 +7,8 @@ export async function findAllCoffees() {
   const coffees = result.rows;
   return coffees;
 }
+// vfonction pour recuperer les 3 derniers café pour la homepage
+export async function findLastCoffees() {
+  const result = await client.query(`SELECT * FROM "coffee" ORDER BY id DESC LIMIT 3`);
+  return result.rows;
+}
