@@ -4,9 +4,10 @@ import dotenv from "dotenv";
 import express from "express";
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { client } from './app/db/db-client.js'
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);  // ← CORRIGÉ ICI
+const __dirname = path.dirname(__filename); 
  
 dotenv.config();
 const app = express();
