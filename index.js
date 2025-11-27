@@ -2,28 +2,29 @@
 
 import dotenv from "dotenv";
 import express from "express";
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);  // ← CORRIGÉ ICI
  
 dotenv.config();
 const app = express();
 const port = process.env.PORT || 3000;
 
 app.set('view engine', 'ejs');
-app.set('views', './app/views');
+app.set('views', path.join(__dirname, 'app/views'));
 
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 
-
- // route de la home page
+// route de la home page
 app.get("/", (req, res) => {
   res.render("home.ejs");
 });
 
-app.get("/catalogue", (rep, res) => {
+app.get("/catalogue", (req, res) => {
     res.render("catalog.ejs");
 });
-
-
 
 app.listen(port, () => {
   console.log(`🚀 O'Coffee is listening on http://localhost:${port}`);
