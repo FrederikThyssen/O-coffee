@@ -12,3 +12,9 @@ export async function findLastCoffees() {
   const result = await client.query(`SELECT * FROM "coffee" ORDER BY id DESC LIMIT 3`);
   return result.rows;
 }
+
+export async function findOneCoffee(id) {
+  const result = await client.query(`SELECT * FROM "coffee" WHERE "id" = ${id}`);
+  const coffee = result.rows.length === 1 ? result.rows[0] : null;
+  return coffee;
+}

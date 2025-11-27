@@ -1,4 +1,4 @@
-import { findAllCoffees, findLastCoffees } from '../datamappers/datamappers.js';
+import { findAllCoffees, findLastCoffees, findOneCoffee } from '../datamappers/datamappers.js';
 
 export async function catalogPage(req, res) {
   //  Récupérer les cafés
@@ -15,15 +15,20 @@ export async function homePage (req, res) {
 
     res.render('home', { lastcoffees });
 }
-
+// page notre histoire
 export async function aboutPage(req, res) {
   res.render('aboutUs');
 }
-
+// page boutique
 export async function shopPage( req, res) {
   res.render('shop');
 }
-
+// page detail d'un café
 export async function coffeeDetailPage( req, res) {
-  res.render('coffeeDetail');
+  const coffeeId = Number(req.params.id);
+  const coffee = await findOneCoffee(coffeeId)
+  if (!coffee) {
+    return res.status(404).render("404", { message: "Le café demandé n'existe pas"});
+  }
+  res.render("coffeeDetail", { coffee });
 }
