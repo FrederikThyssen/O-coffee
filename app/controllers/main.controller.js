@@ -23,3 +23,7 @@ export async function aboutPage(req, res) {
 export async function shopPage( req, res) {
   res.render('shop');
 }
+
+export async function coffeeDetailPage( req, res) {
+  res.render('coffeeDetail');
+}

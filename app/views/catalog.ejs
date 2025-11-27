@@ -1,33 +1,34 @@
 <%- include('partials/head.ejs') %>
-<link rel="stylesheet" href="/css/catalog.css">
+  <link rel="stylesheet" href="/css/catalog.css">
 
 
   <%- include('partials/header') %>
-<main>
+    <main>
       <section id="catalog">
         <h1>Notre catalogue</h1>
 
         <div class="articles" id="articles-list">
           <% for (const coffee of coffees) { %>
-          <article>
-            <img
-              src="/images/coffees/<%= coffee.reference %>.png"
-              alt="<%= coffee.name %>"
-            />
-            <div>
-              <h2><%= coffee.name %></h2>
-              <p>Origine Indonésie</p>
-              <p><%= coffee.price_kg %> €/kg</p>
-              <a class="button-outline" href="/coffee/<%= coffee.id %>">Voir le détail</a>
-            </div>
-          </article>
-          <% } %>
+            <article>
+              <img src="/images/coffees/<%= coffee.reference %>.png" alt="<%= coffee.name %>" />
+              <div>
+                <h2>
+                  <%= coffee.name %>
+                </h2>
+                <p>Origine Indonésie</p>
+                <p>
+                  <%= coffee.price_kg %> €/kg
+                </p>
+                <a class="button-outline" href="/coffee/<%= coffee.id %>">Voir le détail</a>
+              </div>
+            </article>
+            <% } %>
 
-          
 
-          </div>
+
+        </div>
         <!--<button class="button" id="see-all-products-button">-->
-          <!--Voir tous les produits-->
+        <!--Voir tous les produits-->
         <!--</button>-->
       </section>
     </main>
