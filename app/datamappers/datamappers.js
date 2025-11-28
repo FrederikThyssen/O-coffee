@@ -31,7 +31,7 @@ export async function findOneCoffee(id) {
     coffee.*,
     country.name AS country_name  FROM "coffee"
     JOIN "country" ON coffee.country_id = country.id
-     WHERE coffee.id = ${id}`);
+     WHERE coffee.id = $1`,[id]);
   const coffee = result.rows.length === 1 ? result.rows[0] : null;
   return coffee;
 }
