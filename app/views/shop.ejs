@@ -1,10 +1,50 @@
 <%- include('partials/head') %>
 
 
-    <%- include('partials/header') %>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
-        <main class="container" role="main">
-            <h1>Notre Boutique en ligne arrive bientôt... </h1>
-            <p>Elle est en cours de création vous serez avertis lors de son ouverture.</p>
 
-            <%- include('partials/footer') %>
+
+<%- include('partials/header') %>
+
+<main class="container" role="main"> 
+  <h1>Notre boutique</h1>
+
+  <section>
+    <h2>Adresse</h2>
+    <p>
+      oCoffee - Café d'exception<br>
+      15 Place du Marché<br>
+      59000 Hauts-de-Cloques<br>
+      France
+    </p>
+    <p><strong>Horaires :</strong> Du lundi au samedi, 9h-19h</p>
+  </section>
+
+  <section>
+    <h2>Nous trouver</h2>
+    <div id="map" style="height: 400px; width: 100%; margin: 20px 0;"></div>
+  </section>
+  
+  <section>
+    <h2>Notre Boutique en ligne arrive bientôt...</h2>
+    <p>Elle est en cours de création, vous serez avertis lors de son ouverture.</p>
+  </section>
+</main>  
+
+<%- include('partials/footer') %>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+  const map = L.map('map').setView([50.6292, 3.0573], 13);
+
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+
+  L.marker([50.6292, 3.0573]).addTo(map)
+    .bindPopup('<b>oCoffee</b><br>15 Place du Marché')
+    .openPopup();
+</script>
