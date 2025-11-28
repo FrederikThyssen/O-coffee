@@ -15,15 +15,24 @@ const port = process.env.PORT || 3000;
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'app/views'));
-
 app.use(express.static(path.join(__dirname, 'public')));
 
+// mon router
 app.use(mainRouter);
 
+
+// MW erreur 404
 app.use((req, res) => {
   res.status(404).render('404');
 });
 
+//MW gestion erreur 500 Global
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).render('500', { 
+    message: "Erreur serveur interne..."
+  });
+});
 
 
 app.listen(port, () => {
