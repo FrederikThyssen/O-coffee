@@ -26,18 +26,28 @@ export async function findLastCoffees() {
 }
 
 export async function findOneCoffee(id) {
-  const result = await client.query(`
-    SELECT
-    coffee.*,
-    country.name AS country_name  FROM "coffee"
-    JOIN "country" ON coffee.country_id = country.id
-     WHERE coffee.id = $1`,[id]);
-  const coffee = result.rows.length === 1 ? result.rows[0] : null;
+  const query = `
+    SELECT 
+      coffee.*, 
+      country.name AS country_name,
+      JSON_AGG(category.label) AS categories
+    FROM "coffee"
+    JOIN "country" 
+      ON coffee.country_id = country.id
+    JOIN "coffee_category"
+      ON coffee.id = coffee_category.coffee_id
+    JOIN "category"
+      ON category.id = coffee_category.category_id
+    WHERE coffee.id = $1
+    GROUP BY coffee.id, country.name
+  `;
+  const values = [id];
+  const result = await client.query(query, values);
+  const coffee = result.rows[0];
   return coffee;
 }
-
 //<======= /!\ TOUTE LA PARTI QUI SUIS EN COM SONT MES FONCTIONS QUE J AI CREER TOUT SEUL QUI ETAIENT FONCTIONNELLES MAIS JE NE RECUPERER PAS LE PAYS D ORIGINE /!\ =====>
-         //   /!\ LE CODE AFFICHER CI DESSUS EST FAIT A PARTIR DE TA CORRECTION AMO ET EN PARTI DE L'IA CAR JE N'AI PAS REUSSI A FAIRE SEUL LES JOINTURE SQL /!\ 
+         //   /!\ LE CODE AFFICHER CI DESSUS EST FAIT A PARTIR DE TA CORRECTION AMO JE N'AI PAS REUSSI A FAIRE SEUL LES JOINTURE SQL /!\ 
 
 
 

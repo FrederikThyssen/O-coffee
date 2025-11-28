@@ -1,5 +1,5 @@
 <%- include('partials/head') %>
-<link rel="stylesheet" href="/css/detail.css">
+    <link rel="stylesheet" href="/css/detail.css">
 
 
     <%- include('partials/header') %>
@@ -11,18 +11,28 @@
             <article class="product">
                 <div class="product-info">
                     <h1>Espresso</h1>
-                    <p class="coffee-reference">Référence : <%= coffee.reference %></p>
-                    <p class="coffee-origin">Origine : <%= coffee.country_name %></p>
+                    <p class="coffee-reference">Référence : <%= coffee.reference %>
+                    </p>
+                    <p class="coffee-origin">Origine : <%= coffee.country_name %>
+                    </p>
                     <p class="coffee-price">Prix : <%= coffee.price_kg %> €/kg</p>
-                    <p class="coffee-description">Description : <%= coffee.description %></p>
+                    <p class="coffee-description">Description : <%= coffee.description %>
+                    </p>
                     <p class="coffee-category">Catégorie(s) :</p>
                     <ul class="coffee-categories">
-                        <li>Corsé</li>
-                        <li>Épicé</li>
+                        <% if (coffee.categories) { %>
+                            <% coffee.categories.forEach(category=> { %>
+                                <li>
+                                    <%= category %>
+                                </li>
+                                <% }) %>
+                                    <% } %>
                     </ul>
                     <p class="coffee-available">
                         <span class="coffee-available-label">Disponibilité :</span>
-                        <span class="available"><%= coffee.availibility ? "✅ En stock" : "❌ En rupture" %></span>
+                        <span class="available">
+                            <%= coffee.availibility ? "✅ En stock" : "❌ En rupture" %>
+                        </span>
                     </p>
                 </div>
 
