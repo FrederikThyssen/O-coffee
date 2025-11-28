@@ -1,20 +1,67 @@
-import { client } from '../db/db-client.js'; 
-
+ import { client } from '../db/db-client.js'; 
 
 // fonction pour recuperer tous les cafés de la BBD
 export async function findAllCoffees() {
-  const result = await client.query(`SELECT * FROM "coffee" ORDER BY "name" ASC`);
+  const result = await client.query(`
+    SELECT
+    coffee.*,
+    country.name AS country_name
+    FROM "coffee"
+    JOIN "country" ON coffee.country_id = country.id
+    ORDER BY coffee.id DESC`);
   const coffees = result.rows;
   return coffees;
 }
 // vfonction pour recuperer les 3 derniers café pour la homepage
 export async function findLastCoffees() {
-  const result = await client.query(`SELECT * FROM "coffee" ORDER BY id DESC LIMIT 3`);
+  const result = await client.query(`
+     SELECT
+    coffee.*,
+    country.name AS country_name
+    FROM "coffee"
+    JOIN "country" ON coffee.country_id = country.id
+    ORDER BY coffee.id DESC
+    LIMIT 3`);
   return result.rows;
 }
 
 export async function findOneCoffee(id) {
-  const result = await client.query(`SELECT * FROM "coffee" WHERE "id" = ${id}`);
+  const result = await client.query(`
+    SELECT
+    coffee.*,
+    country.name AS country_name  FROM "coffee"
+    JOIN "country" ON coffee.country_id = country.id
+     WHERE coffee.id = ${id}`);
   const coffee = result.rows.length === 1 ? result.rows[0] : null;
   return coffee;
 }
+
+//<======= /!\ TOUTE LA PARTI QUI SUIS EN COM SONT MES FONCTIONS QUE J AI CREER TOUT SEUL QUI ETAIENT FONCTIONNEL MAIS JE NE RECUPERER PAS LE PAYS D ORIGINE /!\ =====>
+         //   /!\ LE CODE AFFICHER CI DESSUS EST FAIT A PARTIR DE TA CORRECTION AMO ET EN PARTI DE L'IA CAR JE N'AI PAS REUSSI A FAIRE SEUL LES JOINTURE SQL /!\ 
+
+
+
+// fonction pour recuperer tous les cafés de la BBD
+
+
+// export async function findAllCoffees() {
+//   const result = await client.query(`SELECT * FROM "coffee" ORDER BY "name" ASC`);
+//   const coffees = result.rows;
+//   return coffees;
+// }
+
+
+// fonction pour recuperer les 3 derniers café pour la homepage
+
+
+// export async function findLastCoffees() {
+//   const result = await client.query(`SELECT * FROM "coffee" ORDER BY id DESC LIMIT 3`);
+//   return result.rows;
+// }
+
+
+// export async function findOneCoffee(id) {
+//   const result = await client.query(`SELECT * FROM "coffee" WHERE "id" = ${id}`);
+//   const coffee = result.rows.length === 1 ? result.rows[0] : null;
+//   return coffee;
+// }
