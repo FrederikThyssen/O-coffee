@@ -3,8 +3,6 @@ import { findAllCoffees, findLastCoffees, findOneCoffee } from '../datamappers/d
 export async function catalogPage(req, res) {
   //  Récupérer les cafés
   const coffees = await findAllCoffees();
-  
-  console.log(coffees); 
 
   //  Les passer à la vue
   res.render('catalog', { coffees });

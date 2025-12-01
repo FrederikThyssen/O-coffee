@@ -1,4 +1,5 @@
  import { client } from '../db/db-client.js'; 
+ import  Coffee  from '../models/coffee.js';
 
 // fonction pour recuperer tous les cafés de la BBD
 export async function findAllCoffees() {
@@ -10,21 +11,27 @@ export async function findAllCoffees() {
     JOIN "country" ON coffee.country_id = country.id
     ORDER BY coffee.id DESC`);
   const coffees = result.rows;
-  return coffees;
+  return result.rows.map(row => 
+  new Coffee(row.id, row.name, row.price_kg, row.description, row.availibility, row.reference, row.country_name)
+);
 }
 // vfonction pour recuperer les 3 derniers café pour la homepage
 export async function findLastCoffees() {
   const result = await client.query(`
-     SELECT
-    coffee.*,
-    country.name AS country_name
+    SELECT 
+      coffee.*,
+      country.name AS country_name
     FROM "coffee"
     JOIN "country" ON coffee.country_id = country.id
-    ORDER BY coffee.id DESC
-    LIMIT 3`);
-  return result.rows;
+    ORDER BY coffee.id DESC 
+    LIMIT 3
+  `);
+  
+  // Transformer chaque ligne en instance Coffee
+  return result.rows.map(row => 
+    new Coffee(row.id, row.name, row.price_kg, row.description, row.availibility, row.reference, row.country_name)
+  );
 }
-
 export async function findOneCoffee(id) {
   const query = `
     SELECT 
