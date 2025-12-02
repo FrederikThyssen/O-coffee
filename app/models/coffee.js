@@ -1,5 +1,6 @@
-export default class Coffee {
-  #id;
+import BaseModel from "./BaseModel.js";
+export default class Coffee extends BaseModel {
+  
   #name;
   #price_kg;
   #description;
@@ -8,7 +9,7 @@ export default class Coffee {
   #country_name;
 
   constructor(id, name, price_kg, description, available, reference, country_name) {  
-  this.#id = id;
+  super(id)
   this.#name = name;
   this.#price_kg = parseFloat(price_kg);
   this.#description = description;
@@ -17,9 +18,6 @@ export default class Coffee {
   this.#country_name = country_name; 
 }
 
-  get id() {
-    return this.#id;
-  }
 
   get name() {
     return this.#name;
