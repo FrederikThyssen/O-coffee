@@ -31,6 +31,15 @@
                   <h3>
                     <%= coffee.name %>
                   </h3>
+                  <h4>
+                    Origine: <%= coffee.country_name %>
+                  </h4>
+                  <h4>
+                    Prix: <%= coffee.getFormattedPrice() %>/kg
+                  </h4>
+                  <h4>
+                    <%= coffee.availibility ? "✅ En stock" : "❌ En rupture" %>
+                  </h4>
                   <a class="button-outline" href="/coffee/<%= coffee.id %>">Voir le détail</a>
                 </div>
               </article>
