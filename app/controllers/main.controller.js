@@ -1,4 +1,5 @@
-import { findAllCoffees, findLastCoffees, findOneCoffee } from '../datamappers/datamappers.js';
+import { findAllCoffees, findOneCoffee } from '../datamappers/datamappers.js';
+import Coffee from '../models/coffee.js'
 
 export async function catalogPage(req, res) {
   //  Récupérer les cafés
@@ -8,10 +9,9 @@ export async function catalogPage(req, res) {
   res.render('catalog', { coffees });
 }
 // recuperer les 3 cafés
-export async function homePage (req, res) {
-    const lastcoffees = await findLastCoffees();
-
-    res.render('home', { lastcoffees });
+export async function homePage(req, res) {
+  const lastcoffees = await Coffee.findLatests();  
+  res.render('home', { lastcoffees });
 }
 // page notre histoire
 export async function aboutPage(req, res) {

@@ -53,6 +53,14 @@ export async function findOneCoffee(id) {
   const coffee = result.rows[0];
   return coffee;
 }
+
+export default {
+  findAllCoffees,
+  findLastCoffees,
+  findOneCoffee
+};
+
+
 //<======= /!\ TOUTE LA PARTI QUI SUIS EN COM SONT MES FONCTIONS QUE J AI CREER TOUT SEUL QUI ETAIENT FONCTIONNELLES MAIS JE NE RECUPERER PAS LE PAYS D ORIGINE Ni LES CARACTERISTIQUES /!\ =====>
          //   /!\ LE CODE AFFICHER CI DESSUS EST FAIT A PARTIR DE TA CORRECTION AMO JE N'AI PAS REUSSI A FAIRE SEUL LES JOINTURE SQL /!\ 
 

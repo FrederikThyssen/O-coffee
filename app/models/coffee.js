@@ -1,4 +1,6 @@
 import BaseModel from "./BaseModel.js";
+
+
 export default class Coffee extends BaseModel {
   
   #name;
@@ -58,4 +60,14 @@ export default class Coffee extends BaseModel {
   toggleAvailability() {
     this.#available = !this.#available;
   }
-} 
+
+
+  // MÉTHODE STATIQUE
+  static async findLatests() {
+    // Importer le datamapper ICI
+    const { findLastCoffees } = await import('../datamappers/datamappers.js');
+    
+    // Appeler la fonction du datamapper
+    return await findLastCoffees();
+  }
+}
