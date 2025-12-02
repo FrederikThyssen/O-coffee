@@ -60,4 +60,4 @@ export default class Coffee {
   toggleAvailability() {
     this.#available = !this.#available;
   }
-}
+} 
