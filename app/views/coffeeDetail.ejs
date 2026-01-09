@@ -15,7 +15,7 @@
                     </p>
                     <p class="coffee-origin">Origine : <%= coffee.country_name %>
                     </p>
-                    <p class="coffee-price">Prix : <%= coffee.price_kg %> €/kg</p>
+                    <p class="coffee-price">Prix : <%= coffee.price_per_kg %> €/kg</p>
                     <p class="coffee-description">Description : <%= coffee.description %>
                     </p>
                     <p class="coffee-category">Catégorie(s) :</p>
@@ -31,7 +31,7 @@
                     <p class="coffee-available">
                         <span class="coffee-available-label">Disponibilité :</span>
                         <span class="available">
-                            <%= coffee.availibility ? "✅ En stock" : "❌ En rupture" %>
+                            <%= coffee.available ? "✅ En stock" : "❌ En rupture" %>
                         </span>
                     </p>
                 </div>

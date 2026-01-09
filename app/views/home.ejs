@@ -38,7 +38,7 @@
                     Prix: <%= coffee.getFormattedPrice() %>/kg
                   </h4>
                   <h4>
-                    <%= coffee.availibility ? "✅ En stock" : "❌ En rupture" %>
+                    <%= coffee.available ? "✅ En stock" : "❌ En rupture" %>
                   </h4>
                   <a class="button-outline" href="/coffee/<%= coffee.id %>">Voir le détail</a>
                 </div>

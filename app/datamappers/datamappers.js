@@ -12,7 +12,7 @@ export async function findAllCoffees() {
     ORDER BY coffee.id DESC`);
   const coffees = result.rows;
   return result.rows.map(db_result_coffee => 
-  new Coffee(db_result_coffee.id, db_result_coffee.name, db_result_coffee.price_kg, db_result_coffee.description, db_result_coffee.availibility, db_result_coffee.reference, db_result_coffee.country_name)
+  new Coffee(db_result_coffee.id, db_result_coffee.name, db_result_coffee.price_per_kg, db_result_coffee.description, db_result_coffee.available, db_result_coffee.reference, db_result_coffee.country_name)
 );
 }
 // vfonction pour recuperer les 3 derniers café pour la homepage
@@ -29,7 +29,7 @@ export async function findLastCoffees() {
   
   // Transformer chaque ligne en instance Coffee
   return result.rows.map(db_result_coffee => 
-    new Coffee(db_result_coffee.id, db_result_coffee.name, db_result_coffee.price_kg, db_result_coffee.description, db_result_coffee.availibility, db_result_coffee.reference, db_result_coffee.country_name)
+    new Coffee(db_result_coffee.id, db_result_coffee.name, db_result_coffee.price_per_kg, db_result_coffee.description, db_result_coffee.available, db_result_coffee.reference, db_result_coffee.country_name)
   );
 }
 export async function findOneCoffee(id) {
@@ -37,14 +37,14 @@ export async function findOneCoffee(id) {
     SELECT 
       coffee.*, 
       country.name AS country_name,
-      JSON_AGG(category.label) AS categories
+      JSON_AGG(category.name) AS categories
     FROM "coffee"
     JOIN "country" 
       ON coffee.country_id = country.id
-    JOIN "coffee_category"
-      ON coffee.id = coffee_category.coffee_id
+    JOIN "coffee_has_category"
+      ON coffee.id = coffee_has_category.coffee_id
     JOIN "category"
-      ON category.id = coffee_category.category_id
+      ON category.id = coffee_has_category.category_id
     WHERE coffee.id = $1
     GROUP BY coffee.id, country.name
   `;

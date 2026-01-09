@@ -29,8 +29,9 @@ app.use((req, res) => {
 
 //MW gestion erreur 500 Global
 app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(500).render('500', { 
+  console.error("ERREUR COMPLÈTE :", err);  
+  console.error("STACK :", err.stack);      
+  res.status(500).render('500', {
     message: "Erreur serveur interne..."
   });
 });
